@@ -1,29 +1,15 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Stack } from "expo-router";
 
-import { useColorScheme } from '@/hooks/useColorScheme';
+import "./globals.css";
 
+//todo Flow skrin untuk expo go
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack>
+      {/*//todo Dia akan pergi ke folder (tabs) dan mencari file index.tsx atau page pertama dalam _layout.tsx  */}
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      {/*//todo ini hanya akan berfungsi ketika user menekan link movie dan stack akan menimbulkan page baru iaitu details movie */}
+      <Stack.Screen name="movies/[id]" options={{ headerShown: false }} />
+    </Stack>
   );
 }
